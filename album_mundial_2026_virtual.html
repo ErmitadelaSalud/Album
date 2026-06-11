@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Álbum Virtual Mundial 2026</title>
+  <style>
+    :root{
+      --bg:#071127; --panel:#0d1b3a; --panel2:#102652; --card:#f6f7fb; --ink:#0a1020;
+      --muted:#9fb1d1; --line:rgba(255,255,255,.12); --gold:#ffd166; --green:#3ddc97; --red:#ff5c77;
+      --blue:#4ea8de; --white:#ffffff;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at top,#163a7a 0,#071127 45%,#040812 100%);color:var(--white)}
+    header{position:sticky;top:0;z-index:10;background:rgba(5,11,27,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .wrap{max-width:1180px;margin:auto;padding:18px}
+    .hero{display:grid;grid-template-columns:1.3fr .7fr;gap:18px;align-items:center}
+    h1{font-size:clamp(28px,5vw,54px);line-height:1;margin:0 0 10px;font-weight:950;letter-spacing:-1.5px}
+    .sub{color:var(--muted);font-size:16px;line-height:1.45;margin:0}
+    .badge{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:999px;padding:8px 12px;margin-bottom:10px;color:#dfe9ff;font-size:13px}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+    .stat{background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid var(--line);padding:14px;border-radius:16px}
+    .stat b{display:block;font-size:24px}.stat span{font-size:12px;color:var(--muted)}
+    .controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    button,input,select{font:inherit}
+    button{border:0;border-radius:14px;padding:12px 15px;font-weight:800;cursor:pointer;color:#061126;background:#fff;box-shadow:0 10px 25px rgba(0,0,0,.22);transition:.15s transform,.15s opacity}
+    button:hover{transform:translateY(-1px)}button:active{transform:translateY(0);opacity:.85}
+    .primary{background:linear-gradient(135deg,#ffd166,#ff9f1c);color:#101014}.secondary{background:#1b376f;color:white;border:1px solid var(--line)}.danger{background:#40152a;color:#ffd9e2;border:1px solid rgba(255,92,119,.35)}
+    main{max-width:1180px;margin:auto;padding:0 18px 40px}
+    .grid2{display:grid;grid-template-columns:330px 1fr;gap:18px;margin-top:18px}
+    .panel{background:rgba(13,27,58,.86);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+    .panel h2{margin:0 0 12px;font-size:20px}.panel h3{margin:14px 0 8px;font-size:15px;color:#eaf2ff}.hint{color:var(--muted);font-size:13px;line-height:1.35}
+    .pack-area{display:grid;place-items:center;min-height:300px;text-align:center;background:linear-gradient(145deg,rgba(78,168,222,.12),rgba(255,209,102,.08));border:1px dashed rgba(255,255,255,.18);border-radius:18px;padding:20px;overflow:hidden}
+    .pack{width:180px;height:245px;border-radius:22px;background:linear-gradient(145deg,#e9f2ff,#fdf5dc 45%,#8fd3ff);color:#0b1630;padding:18px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;box-shadow:0 25px 70px rgba(0,0,0,.45);transform:rotate(-5deg);border:4px solid rgba(255,255,255,.7)}
+    .pack .cup{font-size:58px}.pack strong{font-size:28px;line-height:.92}.pack small{font-weight:900;letter-spacing:1px}.pack-open{animation:rip .55s ease forwards}@keyframes rip{to{transform:rotate(4deg) translateY(-8px) scale(.94);opacity:.25}}
+    .opened{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:12px;width:100%}
+    .sticker{position:relative;background:var(--card);color:var(--ink);min-height:150px;border-radius:15px;padding:10px;border:3px solid #fff;box-shadow:0 12px 28px rgba(0,0,0,.25);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+    .sticker::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,rgba(255,255,255,.95),transparent 24%),linear-gradient(135deg,rgba(78,168,222,.18),rgba(255,209,102,.18));pointer-events:none}
+    .sticker > *{position:relative}.sticker .num{font-size:11px;color:#4f5b75;font-weight:900}.sticker .avatar{font-size:40px;text-align:center}.sticker .name{font-weight:950;font-size:12px;line-height:1.1}.sticker .team{font-size:11px;color:#5b6780;font-weight:800}.sticker.new{outline:3px solid var(--green)}.sticker.dup{outline:3px solid var(--red);filter:saturate(.65)}.sticker.special{background:linear-gradient(145deg,#fff7d1,#ffe08a,#fbfbff)}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{background:#0b1a38;border:1px solid var(--line);color:#cfe0ff;padding:9px 11px;border-radius:999px;font-weight:800;font-size:13px;cursor:pointer}.tab.active{background:#fff;color:#071127}
+    .searchbar{display:flex;gap:8px;margin-bottom:12px}.searchbar input{width:100%;background:#071127;border:1px solid var(--line);color:white;border-radius:12px;padding:11px}.searchbar select{background:#071127;border:1px solid var(--line);color:white;border-radius:12px;padding:11px;max-width:180px}
+    .album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}.slot{min-height:126px;border-radius:13px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;color:rgba(255,255,255,.38);font-size:12px;font-weight:800;position:relative;overflow:hidden}.slot.got{background:transparent;border:0;padding:0;color:inherit}.slot .sticker{width:100%;height:100%;min-height:126px;box-shadow:none}.slot .count{position:absolute;right:6px;top:6px;background:rgba(0,0,0,.65);color:white;border-radius:999px;padding:3px 7px;font-size:11px;font-weight:950;z-index:3}
+    .progress{height:13px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden;border:1px solid var(--line)}.bar{height:100%;background:linear-gradient(90deg,var(--green),var(--gold));width:0%}
+    .list{display:grid;gap:8px;max-height:360px;overflow:auto;padding-right:4px}.row{display:flex;justify-content:space-between;gap:8px;background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px}.row b{color:#fff}.row span{color:var(--muted)}
+    .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#fff;color:#09142c;border-radius:999px;padding:12px 18px;box-shadow:0 12px 35px rgba(0,0,0,.35);font-weight:900;display:none;z-index:30}.toast.show{display:block;animation:pop .2s ease}@keyframes pop{from{transform:translateX(-50%) translateY(10px);opacity:0}}
+    dialog{border:0;border-radius:24px;padding:0;background:#071127;color:white;width:min(640px,94vw);box-shadow:0 30px 100px rgba(0,0,0,.65)}dialog::backdrop{background:rgba(0,0,0,.65)}.modal{padding:20px}.modal textarea{width:100%;min-height:180px;border-radius:16px;background:#020713;color:#fff;border:1px solid var(--line);padding:12px}
+    @media(max-width:860px){.hero,.grid2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.pack-area{min-height:250px}.searchbar{flex-direction:column}.searchbar select{max-width:none}.opened{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <div>
+        <div class="badge">🏆 Álbum virtual no oficial · Mundial 2026</div>
+        <h1>Álbum Virtual Mundial 2026</h1>
+        <p class="sub">Abrí sobres, pegá figuritas automáticamente, juntá repetidas, filtrá por selección y exportá tu progreso para jugar con amigos.</p>
+      </div>
+      <div>
+        <div class="stats">
+          <div class="stat"><b id="ownedStat">0</b><span>pegadas</span></div>
+          <div class="stat"><b id="totalStat">980</b><span>total álbum</span></div>
+          <div class="stat"><b id="dupsStat">0</b><span>repetidas</span></div>
+          <div class="stat"><b id="packsStat">0</b><span>sobres</span></div>
+        </div>
+        <div style="margin-top:12px" class="progress"><div id="bar" class="bar"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid2">
+      <aside class="panel">
+        <h2>🎁 Sobres</h2>
+        <div class="pack-area" id="packArea">
+          <div class="pack" id="pack">
+            <small>2026</small><div class="cup">⚽</div><strong>MUNDIAL<br>VIRTUAL</strong><small>7 FIGURITAS</small>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="primary" onclick="openPack(1)">Abrir 1 sobre</button>
+          <button class="secondary" onclick="openPack(5)">Abrir 5</button>
+          <button class="secondary" onclick="dailyReward()">Premio diario</button>
+        </div>
+        <h3>Herramientas</h3>
+        <div class="controls">
+          <button class="secondary" onclick="showSwap()">Ver repetidas</button>
+          <button class="secondary" onclick="exportSave()">Exportar</button>
+          <button class="secondary" onclick="importSave()">Importar</button>
+          <button class="danger" onclick="resetAlbum()">Reiniciar</button>
+        </div>
+        <p class="hint">El progreso queda guardado en este navegador. Cada sobre trae 7 figuritas, con especiales un poco más difíciles.</p>
+      </aside>
+
+      <section class="panel">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <h2>📖 Mi álbum</h2>
+          <div class="hint" id="percentText">0% completo</div>
+        </div>
+        <div class="tabs" id="tabs"></div>
+        <div class="searchbar">
+          <input id="q" placeholder="Buscar figurita, selección o número..." oninput="renderAlbum()" />
+          <select id="teamFilter" onchange="renderAlbum()"></select>
+        </div>
+        <div id="albumGrid" class="album-grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="modal"><div class="modal" id="modalContent"></div></dialog>
+  <div id="toast" class="toast"></div>
+
+<script>
+const TEAMS = [
+  ['ARG','Argentina','🇦🇷'],['BRA','Brasil','🇧🇷'],['URU','Uruguay','🇺🇾'],['COL','Colombia','🇨🇴'],['ECU','Ecuador','🇪🇨'],['PAR','Paraguay','🇵🇾'],
+  ['CAN','Canadá','🇨🇦'],['MEX','México','🇲🇽'],['USA','Estados Unidos','🇺🇸'],['PAN','Panamá','🇵🇦'],['CRC','Costa Rica','🇨🇷'],['JAM','Jamaica','🇯🇲'],
+  ['JPN','Japón','🇯🇵'],['KOR','Corea del Sur','🇰🇷'],['IRN','Irán','🇮🇷'],['AUS','Australia','🇦🇺'],['QAT','Qatar','🇶🇦'],['KSA','Arabia Saudita','🇸🇦'],['JOR','Jordania','🇯🇴'],['UZB','Uzbekistán','🇺🇿'],
+  ['MAR','Marruecos','🇲🇦'],['SEN','Senegal','🇸🇳'],['EGY','Egipto','🇪🇬'],['ALG','Argelia','🇩🇿'],['TUN','Túnez','🇹🇳'],['RSA','Sudáfrica','🇿🇦'],['CIV','Costa de Marfil','🇨🇮'],['CPV','Cabo Verde','🇨🇻'],['GHA','Ghana','🇬🇭'],
+  ['NZL','Nueva Zelanda','🇳🇿'],
+  ['FRA','Francia','🇫🇷'],['ESP','España','🇪🇸'],['ENG','Inglaterra','🏴'],['GER','Alemania','🇩🇪'],['ITA','Italia','🇮🇹'],['POR','Portugal','🇵🇹'],['NED','Países Bajos','🇳🇱'],['BEL','Bélgica','🇧🇪'],['CRO','Croacia','🇭🇷'],['SUI','Suiza','🇨🇭'],['DEN','Dinamarca','🇩🇰'],['SWE','Suecia','🇸🇪'],['NOR','Noruega','🇳🇴'],['TUR','Turquía','🇹🇷'],['AUT','Austria','🇦🇹'],['POL','Polonia','🇵🇱'],['CZE','Chequia','🇨🇿'],['SCO','Escocia','🏴']
+];
+const FIRST = ['Mateo','Luca','Thiago','Nicolás','Valentín','Julián','Enzo','Bruno','Franco','Tomás','Santiago','Leo','Alex','Noah','Luis','Marco','Iván','Rafael'];
+const LAST = ['Silva','Gómez','Martínez','Fernández','Costa','Rossi','Pérez','Santos','Torres','Romero','López','Morales','Vargas','Castro','Molina','Suárez','Rojas','Díaz'];
+const POS = ['ARQ','DEF','VOL','DEL'];
+let stickers = [];
+let currentTab = 'todos';
+let state = { owned:{}, packs:0, lastDaily:null };
+
+function buildStickers(){
+  let n=1;
+  const specialNames = ['Logo oficial','Trofeo','Mascota','Estadio','Balón','Afición','Leyenda','Escudo brillante','Capitán','Promesa'];
+  stickers = [];
+  TEAMS.forEach(([code,team,flag], ti)=>{
+    stickers.push({id:n++, code, team, flag, name:`Escudo ${team}`, type:'special', pos:'ESP'});
+    stickers.push({id:n++, code, team, flag, name:`Plantel ${team}`, type:'special', pos:'ESP'});
+    for(let i=1;i<=16;i++){
+      const name = `${FIRST[(i+ti)%FIRST.length]} ${LAST[(i*2+ti)%LAST.length]}`;
+      stickers.push({id:n++, code, team, flag, name, type:'player', pos:POS[i%4]});
+    }
+  });
+  while(stickers.length < 980){
+    let i = stickers.length - 864;
+    stickers.push({id:n++, code:'ESP', team:'Especiales', flag:'✨', name:`${specialNames[i%specialNames.length]} ${Math.floor(i/specialNames.length)+1}`, type:'special', pos:'ESP'});
+  }
+}
+function load(){
+  try{ state = JSON.parse(localStorage.getItem('album2026Virtual')) || state; }catch(e){}
+  buildStickers(); setupFilters(); renderAll();
+}
+function save(){ localStorage.setItem('album2026Virtual', JSON.stringify(state)); }
+function countOwned(){ return Object.keys(state.owned).filter(k=>state.owned[k]>0).length; }
+function countDups(){ return Object.values(state.owned).reduce((a,c)=>a+Math.max(0,c-1),0); }
+function pct(){ return Math.round(countOwned()/stickers.length*1000)/10; }
+function setupFilters(){
+  const tf = document.getElementById('teamFilter');
+  tf.innerHTML = '<option value="">Todas las selecciones</option>' + TEAMS.map(t=>`<option value="${t[1]}">${t[2]} ${t[1]}</option>`).join('') + '<option value="Especiales">✨ Especiales</option>';
+  const tabs = [['todos','Todos'],['pegadas','Pegadas'],['faltantes','Faltantes'],['repetidas','Repetidas'],['especiales','Especiales']];
+  document.getElementById('tabs').innerHTML = tabs.map(t=>`<button class="tab ${currentTab===t[0]?'active':''}" onclick="currentTab='${t[0]}';renderAlbum();renderTabs()">${t[1]}</button>`).join('');
+}
+function renderTabs(){ setupFilters(); }
+function renderStats(){
+  const owned=countOwned(), dups=countDups();
+  ownedStat.textContent=owned; totalStat.textContent=stickers.length; dupsStat.textContent=dups; packsStat.textContent=state.packs;
+  bar.style.width=pct()+'%'; percentText.textContent = pct()+'% completo';
+}
+function card(s, cls=''){
+  const c = state.owned[s.id] || 0;
+  return `<div class="sticker ${s.type==='special'?'special':''} ${cls}">
+    <div class="num">#${String(s.id).padStart(3,'0')} · ${s.pos}</div><div class="avatar">${s.flag}</div>
+    <div><div class="name">${s.name}</div><div class="team">${s.team}</div></div>${c>1?`<div class="count">x${c}</div>`:''}
+  </div>`;
+}
+function renderAlbum(){
+  const q = document.getElementById('q').value.toLowerCase().trim();
+  const team = document.getElementById('teamFilter').value;
+  let arr = stickers.filter(s=> !team || s.team===team);
+  if(q) arr = arr.filter(s=>(`${s.id} ${s.name} ${s.team} ${s.code}`).toLowerCase().includes(q));
+  if(currentTab==='pegadas') arr = arr.filter(s=>(state.owned[s.id]||0)>0);
+  if(currentTab==='faltantes') arr = arr.filter(s=>(state.owned[s.id]||0)===0);
+  if(currentTab==='repetidas') arr = arr.filter(s=>(state.owned[s.id]||0)>1);
+  if(currentTab==='especiales') arr = arr.filter(s=>s.type==='special');
+  albumGrid.innerHTML = arr.map(s=>{
+    const got = (state.owned[s.id]||0)>0;
+    return `<div class="slot ${got?'got':''}">${got?card(s):`#${String(s.id).padStart(3,'0')}<br>${s.flag} ${s.team}`}</div>`;
+  }).join('');
+}
+function renderAll(){ renderStats(); renderAlbum(); }
+function weightedRandomSticker(){
+  const r = Math.random();
+  let pool = stickers;
+  if(r < .08) pool = stickers.filter(s=>s.type==='special');
+  else pool = stickers.filter(s=>s.type==='player');
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function openPack(times=1){
+  let pulled=[];
+  for(let p=0;p<times;p++){
+    state.packs++;
+    for(let i=0;i<7;i++){
+      const s = weightedRandomSticker();
+      const wasNew = !state.owned[s.id];
+      state.owned[s.id] = (state.owned[s.id]||0)+1;
+      pulled.push({...s, wasNew});
+    }
+  }
+  save();
+  const pack = document.getElementById('pack'); pack.classList.add('pack-open'); setTimeout(()=>pack.classList.remove('pack-open'),650);
+  packArea.innerHTML = `<div class="opened">${pulled.slice(-14).map(s=>card(s, s.wasNew?'new':'dup')).join('')}</div>`;
+  renderAll(); toast(`Abriste ${times} sobre${times>1?'s':''}: ${pulled.filter(x=>x.wasNew).length} nuevas`);
+}
+function dailyReward(){
+  const today = new Date().toISOString().slice(0,10);
+  if(state.lastDaily===today){ toast('Ya reclamaste el premio diario hoy'); return; }
+  state.lastDaily=today; openPack(1); toast('Premio diario reclamado');
+}
+function showSwap(){
+  const d = stickers.filter(s=>(state.owned[s.id]||0)>1);
+  modalContent.innerHTML = `<h2>🔁 Repetidas para intercambiar</h2><p class="hint">Copiá esta lista y mandala por WhatsApp a tus amigos.</p><div class="list">${d.length?d.map(s=>`<div class="row"><b>#${String(s.id).padStart(3,'0')} ${s.name}</b><span>${s.flag} ${s.team} · x${state.owned[s.id]-1}</span></div>`).join(''):'<p class="hint">Todavía no tenés repetidas.</p>'}</div><div class="controls"><button class="secondary" onclick="copySwap()">Copiar lista</button><button onclick="modal.close()">Cerrar</button></div>`;
+  modal.showModal();
+}
+function copySwap(){
+  const text = stickers.filter(s=>(state.owned[s.id]||0)>1).map(s=>`#${String(s.id).padStart(3,'0')} ${s.name} - ${s.team} x${state.owned[s.id]-1}`).join('\n');
+  navigator.clipboard.writeText(text || 'No tengo repetidas todavía'); toast('Lista copiada');
+}
+function exportSave(){
+  const txt = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+  modalContent.innerHTML = `<h2>📤 Exportar progreso</h2><p class="hint">Guardá este código. Sirve para pasar tu álbum a otro dispositivo.</p><textarea readonly>${txt}</textarea><div class="controls"><button class="secondary" onclick="navigator.clipboard.writeText(document.querySelector('textarea').value);toast('Código copiado')">Copiar</button><button onclick="modal.close()">Cerrar</button></div>`;
+  modal.showModal();
+}
+function importSave(){
+  modalContent.innerHTML = `<h2>📥 Importar progreso</h2><p class="hint">Pegá el código exportado.</p><textarea id="importTxt"></textarea><div class="controls"><button class="primary" onclick="doImport()">Importar</button><button onclick="modal.close()">Cancelar</button></div>`;
+  modal.showModal();
+}
+function doImport(){
+  try{ state = JSON.parse(decodeURIComponent(escape(atob(document.getElementById('importTxt').value.trim())))); save(); renderAll(); modal.close(); toast('Progreso importado'); }
+  catch(e){ toast('Código inválido'); }
+}
+function resetAlbum(){
+  if(confirm('¿Seguro que querés reiniciar el álbum?')){ state={owned:{},packs:0,lastDaily:null}; save(); packArea.innerHTML='<div class="pack" id="pack"><small>2026</small><div class="cup">⚽</div><strong>MUNDIAL<br>VIRTUAL</strong><small>7 FIGURITAS</small></div>'; renderAll(); toast('Álbum reiniciado'); }
+}
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(window.tt); window.tt=setTimeout(()=>t.classList.remove('show'),2200); }
+load();
+</script>
+</body>
+</html>
